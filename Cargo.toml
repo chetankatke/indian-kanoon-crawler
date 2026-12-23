@@ -1,0 +1,44 @@
+[package]
+name = "indian-kanoon-crawler"
+version = "0.2.0"
+edition = "2021"
+description = "High-performance web crawler and offline Legal AI Research Platform for Indian Kanoon in Rust"
+license = "MIT"
+
+[lib]
+name = "indian_kanoon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ik-crawler"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+clap = { version = "4.5", features = ["derive", "env"] }
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal", "fs"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "charset", "http2", "json", "query", "cookies", "socks", "blocking"] }
+rusqlite = { version = "0.44", default-features = false, features = ["bundled"] }
+scraper = "0.29"
+headless_chrome = "1.0"
+regex = "1.11"
+chrono = { version = "0.4", features = ["serde"] }
+url = "2.5"
+csv = "1.3"
+comfy-table = "7.1"
+rand = "0.8"
+axum = { version = "0.8", features = ["json", "query"] }
+parquet = { version = "60.2", default-features = false, features = ["arrow", "snap"] }
+arrow-array = "60.2"
+arrow-schema = "60.2"
+sha2 = "0.10"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+tempfile = "3.12"
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
